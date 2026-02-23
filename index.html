@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 15px 20px;
+            gap: 20px;
+        }
+
+        .header a {
+            color: #1f2937;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .header a:hover {
+            color: #4b5563;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding-bottom: 100px;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .logo-text {
+            font-size: 92px;
+            font-weight: 400;
+            letter-spacing: 0;
+            background: linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #4285F4, #34A853, #EA4335);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 584px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #dadce0;
+            border-radius: 24px;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            background-color: #fff;
+        }
+
+        .search-box:hover {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.08), 0 1px 3px rgba(27, 27, 27, 0.05);
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28), 0 1px 3px rgba(27, 27, 27, 0.1);
+            border: 1px solid #dadce0;
+        }
+
+        .search-icon {
+            margin-right: 12px;
+            color: #9aa0a6;
+            font-size: 16px;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            padding: 8px 0;
+            width: 100%;
+            background: transparent;
+        }
+
+        .search-input::placeholder {
+            color: #9aa0a6;
+        }
+
+        .voice-icon {
+            margin-left: 12px;
+            cursor: pointer;
+            color: #4285F4;
+            font-size: 18px;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 24px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+
+        .btn:active {
+            border: 1px solid #4285F4;
+            background-color: #f0f0f0;
+        }
+
+        .footer {
+            background-color: #f2f2f2;
+            padding: 15px 20px;
+            border-top: 1px solid #dadce0;
+            font-size: 14px;
+            color: #70757a;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-links a {
+            color: #70757a;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #4285F4;
+        }
+
+        @media (max-width: 600px) {
+            .logo-text {
+                font-size: 54px;
+            }
+
+            .search-container {
+                max-width: 90%;
+            }
+
+            .buttons-container {
+                justify-content: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="#">Gmail</a>
+        <a href="#">Images</a>
+        <a href="#">⋮</a>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <div class="logo-text">Google</div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    placeholder="Search Google or type a URL"
+                    id="searchInput"
+                    autocomplete="off"
+                >
+                <span class="voice-icon">🎤</span>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button class="btn" onclick="search()">Google Search</button>
+            <button class="btn" onclick="feeling_lucky()">I'm Feeling Lucky</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Advertising</a>
+            <a href="#">Business</a>
+            <a href="#">How Search works</a>
+            <span style="margin-left: auto;">Privacy • Terms</span>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+
+        // Search functionality
+        function search() {
+            const query = searchInput.value.trim();
+            if (query) {
+                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
+        }
+
+        // I'm Feeling Lucky functionality
+        function feeling_lucky() {
+            const query = searchInput.value.trim();
+            if (query) {
+                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}&btnI=1`;
+            }
+        }
+
+        // Search on Enter key
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                search();
+            }
+        });
+
+        // Focus on input on page load
+        window.addEventListener('load', () => {
+            searchInput.focus();
+        });
+    </script>
+</body>
+</html>
